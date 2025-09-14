@@ -1,0 +1,35 @@
+{% extends "parent.html" %}
+{% block body %}
+  <h2 style="color: black;text-align: center;">Disease Prediction By File</h2>
+  <form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="file" class="form-label">Upload Symptoms CSV File</label>
+    <input class="form-control" type="file" name="csv_file" accept=".csv" required>
+  </div>
+  <button type="submit" class="btn btn-success">Predict</button>
+</form>
+
+{% if results %}
+  <h3 class="mt-4">Predicted Results:</h3>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        {% for col in results.columns %}
+          <th>{{ col }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in results.values %}
+        <tr>
+          {% for value in row %}
+            <td>{{ value }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+{% endblock body %}

@@ -1,0 +1,102 @@
+{% extends "parent.html" %}
+{% block body %}
+  <h2 style="color: purple;text-align: center;">Disease Prediction</h2>
+  
+  <form class="form-group" method="post">
+    {% csrf_token %}
+    <table class="table table-bordered" style="width: 80%;margin:auto;">
+        <tbody>
+            <tr>
+                <td style="color:blueviolet;">Fever :🤒</td>
+                <td>
+                    <select class="form-select" name="fever" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+                <td style="color:blueviolet;">Headache :🤕</td>
+                <td>
+                    <select class="form-select" name="headache" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td style="color:blueviolet;">Nausea :🤢</td>
+                <td>
+                    <select class="form-select" name="nausea" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+                <td style="color:blueviolet;">Vomiting :🤮</td>
+                <td>
+                    <select class="form-select" name="vomiting" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td style="color:blueviolet;">Fatigue :😩</td>
+                <td>
+                    <select class="form-select" name="fatigue" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+                <td style="color:blueviolet;">Joint Pain :🦵</td>
+                <td>
+                    <select class="form-select" name="joint_pain" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td style="color:blueviolet;">Skin Rash :🩹</td>
+                <td>
+                    <select class="form-select" name="skin_rash" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+                <td style="color:blueviolet;">Cough :😷</td>
+                <td>
+                    <select class="form-select" name="cough" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td style="color:blueviolet;">Weight Loss :⚖️</td>
+                <td>
+                    <select class="form-select" name="weight_loss"style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+                <td style="color:blueviolet;">Yellow Eyes :🟡👁️</td>
+                <td>
+                    <select class="form-select" name="yellow_eyes" style="color:blueviolet;">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4"  class="text-center">
+                    <div style="margin:auto;width: fit-content;">
+                        <button type="submit" class="btn btn-success">Predict</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+  </form>
+  {% if res %}
+    <h3 style="color:black;text-align: center;">Predicted Disease: {{res}}</h3>
+  {% endif %}
+{% endblock body %}
